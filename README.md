@@ -1,49 +1,158 @@
-# PODCAST GERENCIATOR
+# 🎙️ Podcast Manager
 
-### DESCRICAO
-Um app no estilo netflix onde posso separar episodios por categorias
+Uma API REST desenvolvida com Node.js e TypeScript para gerenciar episódios de podcasts em vídeo, permitindo a organização por categorias e a filtragem por nome do podcast.
 
-### DOMINIO 
-Podcasts feitos em vídeo
+## 📖 Sobre o Projeto
 
-### FEATURES
- - Listar os episódios de podcasts em sessões de categorias
+O Podcast Manager é inspirado em plataformas de streaming como a Netflix, onde os conteúdos são organizados em categorias para facilitar a navegação dos usuários.
 
-    - [saúde, bodybuilder, mentlaidade, humor]
+A aplicação fornece endpoints para listar episódios e realizar filtros por podcast.
 
- - Filtrar episódios por nome de podcasts
+## 🚀 Funcionalidades
 
-## Como
+* Listar episódios de podcasts
+* Organizar episódios por categorias
+* Filtrar episódios pelo nome do podcast
+* Retornar dados em formato JSON
 
-#### FEATURE
- Listar os episodios de podcasts em categorias.
+### Categorias
 
-### Como vou implementar:
+* Saúde
+* Bodybuilder
+* Mentalidade
+* Humor
+* Esporte
+* Corrida
 
-GET: Retorna lista de episódios.
+---
 
-RESPONSE: 
-    Vou retornar em uma api rest (json) o nome do podcast, o nome do episódio, a imagem de capa e o link.
+## 🛠️ Tecnologias Utilizadas
 
-    ``` js
-    [
-        {
-            podcastName: "flow",
-            episode: "CBUM - Flow #319",
-            videoId: "pQSuQmUfS30",
-            cover: "https://i.ytimg.com/vi/pQSuQmUfS30/maxresdefault.jpg",
-            link: "https://www.youtube.com/watch?v=pQSuQmUfS30&pp=ygUbY2J1bSBmbG93IG1lbGhvcmVzIG1vbWVudG9z0gcJCToLAYcqIYzv",
-            category: ["saúde", "bodybuilder"],
-        },
-        {
-            podcastName: "flow",
-            episode: "RUBENS BARRICHELLO - Flow #339",
-            videoId: "4KDGTdiOV4I",
-            cover: "https://i.ytimg.com/vi/4KDGTdiOV4I/maxresdefault.jpg",
-            link: "https://www.youtube.com/watch?v=4KDGTdiOV4I",
-            category: ["esporte", "corrida"],
-        }
-    ];
-    ```
+* Node.js
+* TypeScript
+* Express.js
+* REST API
 
-GET: Retorna lista de episódios baseado em um parametro enviado pelo cliente do nome do podcast
+---
+
+## 📂 Estrutura do Projeto
+
+```text
+src
+├── controllers
+├── services
+├── repositories
+├── models
+├── routes
+├── utils
+└── app.ts
+```
+
+---
+
+## 📡 Endpoints
+
+### Listar todos os episódios
+
+```http
+GET /episodes
+```
+
+### Exemplo de resposta
+
+```json
+[
+  {
+    "podcastName": "flow",
+    "episode": "CBUM - Flow #319",
+    "videoId": "pQSuQmUfS30",
+    "cover": "https://i.ytimg.com/vi/pQSuQmUfS30/maxresdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=pQSuQmUfS30",
+    "category": ["saúde", "bodybuilder"]
+  },
+  {
+    "podcastName": "flow",
+    "episode": "RUBENS BARRICHELLO - Flow #339",
+    "videoId": "4KDGTdiOV4I",
+    "cover": "https://i.ytimg.com/vi/4KDGTdiOV4I/maxresdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=4KDGTdiOV4I",
+    "category": ["esporte", "corrida"]
+  }
+]
+```
+
+---
+
+### Filtrar episódios por podcast
+
+```http
+GET /episodes?podcastName=flow
+```
+
+### Exemplo de resposta
+
+```json
+[
+  {
+    "podcastName": "flow",
+    "episode": "CBUM - Flow #319",
+    "videoId": "pQSuQmUfS30",
+    "cover": "https://i.ytimg.com/vi/pQSuQmUfS30/maxresdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=pQSuQmUfS30",
+    "category": ["saúde", "bodybuilder"]
+  }
+]
+```
+
+---
+
+## ▶️ Como Executar o Projeto
+
+### Clone o repositório
+
+```bash
+git clone https://github.com/seu-usuario/podcast-manager.git
+```
+
+### Acesse a pasta do projeto
+
+```bash
+cd podcast-manager
+```
+
+### Instale as dependências
+
+```bash
+npm install
+```
+
+### Execute em modo desenvolvimento
+
+```bash
+npm run dev
+```
+
+### Build do projeto
+
+```bash
+npm run build
+```
+
+---
+
+## 📚 Objetivo do Projeto
+
+Este projeto foi desenvolvido com o objetivo de praticar conceitos de:
+
+* Node.js
+* TypeScript
+* Arquitetura em camadas
+* APIs REST
+* Organização de código
+* Manipulação de dados JSON
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por Roberto durante seus estudos de desenvolvimento backend com Node.js e TypeScript.
